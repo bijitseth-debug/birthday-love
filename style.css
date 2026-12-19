@@ -356,10 +356,28 @@ button:focus-visible {
   background: #f5c5d0;
 }
 
+
 .no-button {
   background: #790f28;
   box-shadow: 0 7px 22px rgba(121, 15, 40, 0.3);
+
+  transition:
+    left 520ms cubic-bezier(0.22, 0.75, 0.25, 1),
+    top 520ms cubic-bezier(0.22, 0.75, 0.25, 1);
+  will-change: left, top, transform;
 }
+
+.no-button.corner-bump {
+  animation: noButtonCornerBump 160ms ease-out;
+}
+
+@keyframes noButtonCornerBump {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.94); }
+  70% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
 
 /* CELEBRATION */
 
