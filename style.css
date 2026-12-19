@@ -278,45 +278,75 @@ button:focus-visible {
   color: var(--muted-cream);
   font-size: 1.02rem;
   line-height: 1.95;
-  text-align: left;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--dusty-pink) transparent;
-}
+   
+function moveNoButton() {
+  const margin = 18;
 
-.letter-content p {
-  margin-bottom: 20px;
-}
+  // Capture the button's current visual position.
+  const rect = noButton.getBoundingClientRect();
 
-.letter-content::-webkit-scrollbar {
-  width: 5px;
-}
+  const buttonWidth = noButton.offsetWidth;
+  const buttonHeight = noButton.offsetHeight;
 
-.letter-content::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background: var(--dusty-pink);
-}
+  const maxX = Math.max(
+    margin,
+    window.innerWidth - buttonWidth - margin
+  );
 
-.scroll-hint {
-  margin-top: 15px;
-  color: var(--dusty-pink);
-  font-family: Arial, sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
-}
+  const maxY = Math.max(
+    margin,
+    window.innerHeight - buttonHeight - margin
+  );
 
-/* COMMITMENT SCREEN */
+  const corners = [
+    { left: margin, top: margin },
+    { left: maxX, top: margin },
+    { left: margin, top: maxY },
+    { left: maxX, top: maxY }
+  ];
 
-.commitment-panel {
-  max-width: 540px;
-}
+  const position = corners[
+    Math.floor(Math.random() * corners.length)
+  ];
 
-/* PROPOSAL SCREEN */
+  // Move to body without losing its current screen position.
+  if (noButton.parentElement !== document.body) {
+    document.body.appendChild(noButton);
+  }
 
-.proposal-panel {
-  max-width: 650px;
-  overflow: hidden;
-}
+  noButton.style.position = "fixed";
+  noButton.style.right = "auto";
+  noButton.style.bottom = "auto";
+  noButton.style.zIndex = "1000";
+
+  // Establish the starting coordinates.
+  noButton.style.left = rect.left + "px";
+  noButton.style.top = rect.top + "px";
+
+  // Force the browser to register the starting position.
+  noButton.getBoundingClientRect();
+
+  // Animate towards the destination.
+  requestAnimationFrame(() => {
+    noButton.style.left = position.left + "px";
+    noButton.style.top = position.top + "px";
+  });
+
+     
+noButton.addEventListener("transitionend", function (event) {
+  if (event.propertyName !== "left" &&
+      event.propertyName !== "top") {
+    return;
+  }
+
+  noButton.classList.remove("corner-bump");
+
+  // Restart the bump animation.
+  void noButton.offsetWidth;
+
+  noButton.classList.add("corner-bump");
+});
+     
 
 .proposal-panel h1 {
   margin: 20px 0 35px;
