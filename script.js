@@ -280,6 +280,10 @@ function restoreNoButton() {
 
 function moveNoButton() {
   const margin = 18;
+
+  // Remember the button's current screen position.
+  const rect = noButton.getBoundingClientRect();
+
   const buttonWidth = noButton.offsetWidth;
   const buttonHeight = noButton.offsetHeight;
 
@@ -304,19 +308,26 @@ function moveNoButton() {
     Math.floor(Math.random() * corners.length)
   ];
 
-  // Move the button to the document body so it
-  // won't be clipped by the proposal panel.
-
   if (noButton.parentElement !== document.body) {
     document.body.appendChild(noButton);
   }
 
   noButton.style.position = "fixed";
-  noButton.style.left = position.left + "px";
-  noButton.style.top = position.top + "px";
   noButton.style.right = "auto";
   noButton.style.bottom = "auto";
   noButton.style.zIndex = "1000";
+
+  // Keep its current position before moving.
+  noButton.style.left = rect.left + "px";
+  noButton.style.top = rect.top + "px";
+
+  noButton.getBoundingClientRect();
+
+  // Smoothly travel to the selected corner.
+  requestAnimationFrame(() => {
+    noButton.style.left = position.left + "px";
+    noButton.style.top = position.top + "px";
+  });
 }
 
 noButton.addEventListener("click", function () {
