@@ -196,11 +196,17 @@ h1 {
   color: rgba(255, 240, 232, 0.48);
 }
 
-#welcome-form input:focus {
-  border-color: var(--dusty-pink);
-  background: rgba(255, 240, 232, 0.14);
-}
+/* KEEP INPUTS GLASS-LIKE AFTER AUTOFILL */
 
+#welcome-form input:-webkit-autofill,
+#welcome-form input:-webkit-autofill:hover,
+#welcome-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px rgba(235, 242, 255, 0.10) inset;
+  box-shadow: 0 0 0 1000px rgba(235, 242, 255, 0.10) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
 .error-message {
   min-height: 20px;
   margin-top: 10px;
