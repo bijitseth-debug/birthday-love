@@ -9,10 +9,13 @@
   --soft-pink: #f5c5d0;
   --cream: #fff0e8;
   --muted-cream: #e8c9c2;
-  --panel: rgba(35, 5, 15, 0.82);
-  --panel-border: rgba(255, 205, 215, 0.22);
+
+  --panel: rgba(48, 12, 27, 0.48);
+  --panel-border: rgba(255, 235, 242, 0.28);
   --error: #ff9aa9;
-  --shadow: 0 15px 55px rgba(0, 0, 0, 0.38);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.38),
+            inset 0 1px 1px rgba(255, 255, 255, 0.22);
+   
 }
 
 /* RESET */
@@ -90,18 +93,41 @@ body {
 
 /* GLASS-LIKE PANELS */
 
+
 .panel {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 560px;
   padding: 38px 30px;
   border: 1px solid var(--panel-border);
-  border-radius: 24px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15),
+      rgba(255, 255, 255, 0.025) 42%,
+      rgba(120, 25, 55, 0.12)
+    ),
+    linear-gradient(
+      155deg,
+      rgba(92, 25, 48, 0.48),
+      rgba(35, 5, 15, 0.62)
+    ),
+    var(--panel);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(255, 210, 225, 0.08);
+
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+
   text-align: center;
 }
+
 
 /* TYPOGRAPHY */
 
