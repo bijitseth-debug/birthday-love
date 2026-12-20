@@ -363,8 +363,8 @@ button:focus-visible {
   box-shadow: 0 7px 22px rgba(121, 15, 40, 0.3);
 
   transition:
-    left 520ms cubic-bezier(0.22, 0.75, 0.25, 1),
-    top 520ms cubic-bezier(0.22, 0.75, 0.25, 1);
+  left 850ms cubic-bezier(0.16, 1, 0.3, 1),
+  top 850ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: left, top, transform;
 }
 
